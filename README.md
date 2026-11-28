@@ -1,119 +1,87 @@
 # 🩺 Sistem Deteksi Dini Hipertensi Menggunakan Deep Neural Network (DNN)
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://[link-streamlit-anda].streamlit.app/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://deteksi-hipertensi.streamlit.app/)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.x-orange.svg)](https://tensorflow.org)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Akurasi](https://img.shields.io/badge/Test%20Accuracy-88.37%25-0F766E)](#hasil-evaluasi-kinerja)
+[![F1 Score](https://img.shields.io/badge/F1--Score%20Hipertensi-93%25-1D4ED8)](#hasil-evaluasi-kinerja)
 
-Repository ini berisi implementasi kode untuk skripsi dengan judul **"Deteksi Dini Hipertensi Pada Usia Dewasa Menggunakan Deep Neural Network (DNN) dari Data Skrining Kesehatan"**[cite: 1]. Aplikasi ini dibangun menggunakan antarmuka antarmuka interaktif berbasis web (Streamlit) yang mampu memprediksi risiko hipertensi secara *real-time* berdasarkan input parameter klinis pasien.
+> 👉 **Coba Langsung Aplikasi Web (Live Demo):** [deteksi-hipertensi.streamlit.app](https://deteksi-hipertensi.streamlit.app/)
 
 ---
 
-## 📖 Latar Belakang
-Hipertensi merupakan penyakit penyumbang angka mortalitas yang tinggi dan sering disebut sebagai *silent killer*[cite: 1]. Deteksi dini sangat krusial untuk mencegah komplikasi serius. Penelitian ini menerapkan teknologi kecerdasan buatan, khususnya *Deep Learning*, untuk membantu proses klasifikasi atau prediksi kondisi kesehatan seseorang berdasarkan data skrining kesehatan yang sederhana dan mudah diperoleh di fasilitas kesehatan primer seperti Posyandu[cite: 1].
+## 💡 Ringkasan Singkat (Bahasa Mudah untuk Orang Awam)
+
+Hipertensi (tekanan darah tinggi) sering tidak menimbulkan gejala hingga memicu stroke atau penyakit jantung. Aplikasi ini membantu kader kesehatan **Posyandu Desa Tebas, Kab. Pasuruan** melakukan **skrining risiko hipertensi dalam hitungan detik** cukup dari 7 data pemeriksaan dasar: *jenis kelamin, umur, berat badan, tinggi badan, lingkar perut, tekanan darah atas (sistolik), dan bawah (diastolik)*.
+
+- **Diambil dari data nyata:** 214 warga usia dewasa (18–60 tahun).
+- **Ketepatan deteksi:** **88,37%** secara keseluruhan, dan mampu menangkap **9 dari 10 (91%)** warga yang benar-benar berisiko hipertensi (*Precision 94%, F1-Score 93%*).
+- **Bisa dipakai langsung lewat HP/laptop:** Tanpa perlu instalasi lewat tautan Streamlit Cloud di atas.
+
+*(Catatan medis: Aplikasi ini adalah alat bantu skrining awal untuk penelitian skripsi, bukan pengganti diagnosis resmi dokter).*
+
+---
+
+## 📖 Latar Belakang Penelitian
+
+Repositori ini berisi implementasi kode untuk penelitian skripsi berjudul **"Deteksi Dini Hipertensi Pada Usia Dewasa Menggunakan Deep Neural Network (DNN) dari Data Skrining Kesehatan"** di Universitas Merdeka Pasuruan. Sistem menggunakan antarmuka web interaktif berbasis **Streamlit** yang memungkinkan unggah dataset, pelatihan/evaluasi model, dan prediksi pasien secara *real-time*.
 
 ## 📊 Dataset Penelitian
-Data yang digunakan dalam penelitian ini merupakan hasil skrining kesehatan masyarakat usia dewasa (18 - 60 tahun)[cite: 1].
-* **Sumber Data:** Posyandu Desa Tebas, Kecamatan Gondangwetan, Kabupaten Pasuruan[cite: 1].
-* **Jumlah Data:** 214 baris (171 data *training*, 43 data *testing*)[cite: 1].
-* **Distribusi Kelas:** 167 Hipertensi (Imbalanced) dan 47 Normal[cite: 1].
-* **7 Fitur Input (Prediktor):** 
-  1. Gender (Jenis Kelamin)[cite: 1]
-  2. Umur[cite: 1]
-  3. Berat Badan (BB)[cite: 1]
-  4. Tinggi Badan (TB)[cite: 1]
-  5. Lingkar Perut (LP)[cite: 1]
-  6. Tekanan Darah Sistolik[cite: 1]
-  7. Tekanan Darah Diastolik[cite: 1]
-* **Variabel Target:** Status Hipertensi (Klasifikasi Biner: 0 = Hipertensi, 1 = Normal)[cite: 1].
 
-## 🧠 Arsitektur Model (DNN)
-Model *Deep Neural Network* dirancang menggunakan *library* TensorFlow/Keras dengan spesifikasi arsitektur berikut:
-* **Input Layer:** 7 parameter[cite: 1].
-* **Hidden Layer 1:** 64 Neuron (Fungsi Aktivasi: ReLU) + *Dropout* (0.2)[cite: 1].
-* **Hidden Layer 2:** 32 Neuron (Fungsi Aktivasi: ReLU) + *Dropout* (0.2)[cite: 1].
-* **Hidden Layer 3:** 16 Neuron (Fungsi Aktivasi: ReLU)[cite: 1].
-* **Output Layer:** 1 Neuron (Fungsi Aktivasi: Sigmoid)[cite: 1].
-* **Optimizer:** Adam[cite: 1].
-* **Loss Function:** Binary Crossentropy[cite: 1].
-* **Pencegahan Overfitting:** Early Stopping (patience=10) dan Dropout layer[cite: 1].
+- **Sumber Data:** Posyandu Desa Tebas, Kecamatan Gondangwetan, Kabupaten Pasuruan.
+- **Jumlah Data:** 214 pasien usia dewasa (18–60 tahun), dibagi *stratified* 80:20 (171 data latih, 43 data uji).
+- **Distribusi Kelas:** 167 Hipertensi dan 47 Normal.
+- **7 Fitur Input:** Jenis Kelamin, Umur, Berat Badan (BB), Tinggi Badan (TB), Lingkar Perut (LP), Tekanan Darah Sistolik, dan Tekanan Darah Diastolik.
+- **Target Klasifikasi:** Biner (`0 = Hipertensi`, `1 = Normal`).
+
+## 🧠 Arsitektur Model (TensorFlow / Keras DNN)
+
+- **Pra-pemrosesan:** Pembersihan nilai hilang otomatis, *Label Encoding*, dan normalisasi `StandardScaler`.
+- **Arsitektur Jaringan:** `Input (7)` → `Dense(64, ReLU) + Dropout(0.2)` → `Dense(32, ReLU) + Dropout(0.2)` → `Dense(16, ReLU)` → `Output(1, Sigmoid)`.
+- **Pelatihan:** Optimizer `Adam`, *loss* `Binary Crossentropy`, dan `EarlyStopping(patience=10)` untuk mencegah *overfitting*.
 
 ## 📈 Hasil Evaluasi Kinerja
-Setelah dilakukan pengujian terhadap 20% data *testing* (43 data), model menghasilkan metrik performa sebagai berikut:
-* **Akurasi Pengujian:** 88,37%[cite: 1].
-* **Precision (Kelas Hipertensi):** 94%[cite: 1].
-* **Recall (Kelas Hipertensi):** 91%[cite: 1].
-* **F1-Score (Kelas Hipertensi):** 93%[cite: 1].
 
-Model menunjukkan kemampuan yang sangat baik dan sensitivitas yang tinggi dalam mengidentifikasi individu dengan risiko hipertensi secara tepat[cite: 1].
+Pengujian pada 20% data uji terpisah (43 pasien):
+
+| Metrik Evaluasi | Nilai | Arti Sederhana |
+| :--- | :---: | :--- |
+| **Test Accuracy** | **88,37%** | Hampir 9 dari 10 prediksi status pasien tepat |
+| **Precision (Hipertensi)** | **94%** | Jika sistem memberi tanda risiko hipertensi, 94% benar |
+| **Recall (Hipertensi)** | **91%** | Lebih dari 9 dari 10 penderita hipertensi berhasil terdeteksi |
+| **F1-Score (Hipertensi)** | **93%** | Keseimbangan tinggi antara ketepatan dan daya tangkap risiko |
 
 ---
 
-## 🚀 Panduan Instalasi (Menjalankan di Komputer Lokal)
-
-Jika Anda ingin menjalankan aplikasi *dashboard* ini di komputer (PC/Laptop) Anda sendiri, ikuti langkah-langkah berikut:
-
-**1. Clone Repository**
-```bash
-git clone [https://github.com/username-anda/nama-repository.git](https://github.com/username-anda/nama-repository.git)
-cd nama-repository
-
-```
-
-**2. Buat Virtual Environment (Opsional tapi direkomendasikan)**
+## 🚀 Cara Menjalankan di Komputer Lokal
 
 ```bash
-python -m venv venv
-# Windows:
-venv\Scripts\activate
-# MacOS/Linux:
-source venv/bin/activate
+# 1. Clone repositori
+git clone https://github.com/dawooodd/deteksi-hipertensi.git
+cd deteksi-hipertensi
 
-```
+# 2. Buat dan aktifkan virtual environment
+python -m venv .venv
+# Windows: .\.venv\Scripts\Activate.ps1
+# Mac/Linux: source .venv/bin/activate
 
-**3. Instalasi Dependensi (Libraries)**
-
-```bash
+# 3. Pasang dependensi & jalankan Streamlit
 pip install -r requirements.txt
-
-```
-
-**4. Jalankan Aplikasi Streamlit**
-
-```bash
 streamlit run app.py
-
 ```
 
-*Aplikasi akan otomatis terbuka di browser pada alamat `http://localhost:8501*`
-
----
+Aplikasi akan terbuka otomatis di browser pada `http://localhost:8501`.
 
 ## 📂 Struktur Direktori
 
 ```text
-📦 deteksi-hipertensi-dnn
- ┣ 📜 app.py                  # Kode utama dashboard Streamlit & Model TensorFlow
- ┣ 📜 data_hipertensi.xlsx    # Dataset asli skrining kesehatan
- ┣ 📜 requirements.txt        # Daftar library dan versi untuk deployment
- ┗ 📜 README.md               # Dokumentasi project
-
+deteksi-hipertensi/
+├── app.py                  # Aplikasi utama Streamlit & model Deep Neural Network
+├── data_hipertensi.xlsx    # Dataset skrining kesehatan Posyandu Desa Tebas
+├── requirements.txt        # Daftar pustaka Python untuk deployment
+└── README.md               # Dokumentasi proyek
 ```
-
-## 🌐 Live Demo (Deployment)
-
-Sistem ini telah di-*deploy* ke *Streamlit Community Cloud* dan dapat diakses publik secara *online*.
-👉 **[Klik di sini untuk mencoba Live Demo Skrining Pasien]([https://www.google.com/search?q=https://%5Bubah-dengan-link-aplikasi-anda%5D.streamlit.app](https://deteksi-hipertensi.streamlit.app/))**
-
-
 
 ---
 
-
-*Program Studi Teknik Informatika, Fakultas Teknologi Informasi*
-
-*Universitas Merdeka Pasuruan*
-
-```
-
-```
+*Program Studi Teknik Informatika · Fakultas Teknologi Informasi · Universitas Merdeka Pasuruan*
